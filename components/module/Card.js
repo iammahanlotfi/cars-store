@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Location from "../icons/Location";
 import styles from "./Card.module.css" ; 
 
@@ -6,6 +7,8 @@ function Card({data}) {
     const {id , name , model , year , distance , location , image , price } = data ; 
 
   return (
+    <Link href={`/cars/${id}`} >
+        
     <div className={styles.container}>
         <img src={image} className={styles.image} />
         <h4 className={styles.title} >{`${name} ${model}`}</h4>
@@ -18,6 +21,7 @@ function Card({data}) {
             </div>
         </div>
     </div>
+    </Link>
   )
 }
 
